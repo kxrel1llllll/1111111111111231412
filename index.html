@@ -73,7 +73,7 @@
             font-size: 13px;
             color: #718096;
             margin-bottom: 20px;
-            flex-grow: 1; /* Чтобы кнопка всегда была прижата к низу */
+            flex-grow: 1;
         }
 
         .example button {
@@ -102,12 +102,10 @@
             text-align: center;
             word-break: break-all;
             min-height: 20px;
-            display: none; /* Скрыто, пока нет результата */
+            display: none;
         }
         
-        .result.active {
-            display: block; /* Показываем, когда есть текст */
-        }
+        .result.active { display: block; }
 
         /* ==========================================
            БЛОК 2: Калькулятор
@@ -128,7 +126,7 @@
 
         .calc-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
         }
 
@@ -158,6 +156,8 @@
             font-size: 15px;
             outline: none;
             transition: border-color 0.2s;
+            width: 100%;
+            box-sizing: border-box;
         }
 
         .input-group input:focus { border-color: #3182ce; }
@@ -184,11 +184,11 @@
         .part2-container .result.active { display: block; }
 
         /* ==========================================
-           БЛОК 3: Живые часы (Дашборд)
+           БЛОК 3: Живые часы (ИСПРАВЛЕНО ДЛЯ ТЕЛЕФОНОВ)
            ========================================== */
         .part3-container {
             background: #0f172a;
-            padding: 30px;
+            padding: clamp(15px, 4vw, 30px); /* Адаптивные отступы */
             border-radius: 16px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             color: #f1f5f9;
@@ -211,30 +211,35 @@
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border: 1px solid #334155;
             border-radius: 16px;
-            padding: 30px;
+            padding: clamp(15px, 4vw, 30px); /* Адаптивные отступы */
             text-align: center;
             margin-bottom: 20px;
+            overflow: hidden; /* Защита от вылезания */
         }
 
         .clock-time {
-            font-size: 3.5rem;
+            /* Магия: минимум 1.8rem, идеально 11% от ширины экрана, максимум 3.5rem */
+            font-size: clamp(1.8rem, 11vw, 3.5rem); 
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: clamp(0px, 0.5vw, 2px); /* Буквы тоже сжимаются */
             color: #38bdf8;
             font-variant-numeric: tabular-nums;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             margin-bottom: 5px;
+            line-height: 1.1;
+            word-break: break-word;
         }
 
         .clock-date {
-            font-size: 1.2rem;
+            font-size: clamp(0.9rem, 4vw, 1.2rem); /* Дата тоже адаптивная */
             color: #cbd5e1;
             text-transform: capitalize;
+            line-height: 1.3;
         }
 
         .clock-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Уменьшил минимум для мобилок */
             gap: 16px;
         }
 
@@ -372,7 +377,7 @@
         function showResult(id, text) {
             const el = document.getElementById(id);
             el.innerText = text;
-            el.classList.add('active'); // Делаем блок видимым
+            el.classList.add('active'); 
         }
 
         function runEx1() {
